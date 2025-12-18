@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Moo Auan bin pai London💙</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #dff4ff, #cfefff);
+  font-family: 'Quicksand', sans-serif;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.card {
+  background: white;
+  padding: 40px 30px;
+  width: 90%;
+  max-width: 420px;
+  border-radius: 30px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+  animation: fadeIn 1.2s ease;
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+img {
+  width: 240px;
+  border-radius: 20px;
+  margin: 20px auto;
+  display: block;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  animation: float 3s ease-in-out infinite;
+}
+
+p {
+  font-size: 18px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.countdown {
+  display: flex;
+  justify-content: space-around;
+  margin: 25px 0;
+}
+
+.time-box {
+  background: #f0f8ff;
+  padding: 15px;
+  border-radius: 15px;
+  width: 75px;
+}
+
+.time-box span {
+  display: block;
+  font-size: 26px;
+  font-weight: 600;
+  color: #4aa3df;
+}
+
+.time-box small {
+  font-size: 13px;
+  color: #777;
+}
+
+a {
+  display: inline-block;
+  margin-top: 15px;
+  color: #6bbcff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+footer {
+  margin-top: 25px;
+  font-size: 14px;
+  color: #aaa;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+
+  <h2>Than Moo Auan</h2>
+  <div class="subtitle">Bangkok → London ✈️</div>
+
+  <img id="dailyImage" src="day1.jpg" alt="daily memory">
+
+  <p id="dailyMessage">
+    Loading today’s message…
+  </p>
+
+  <div class="countdown">
+    <div class="time-box">
+      <span id="days">0</span>
+      <small>Days</small>
+    </div>
+    <div class="time-box">
+      <span id="hours">0</span>
+      <small>Hours</small>
+    </div>
+    <div class="time-box">
+      <span id="minutes">0</span>
+      <small>Mins</small>
+    </div>
+    <div class="time-box">
+      <span id="seconds">0</span>
+      <small>Secs</small>
+    </div>
+  </div>
+
+  <a id="dailySong" href="#" target="_blank">
+    🎧 today’s song for you
+  </a>
+
+  <footer>
+    Dek tee dee tee sud,<br>
+    Ploy 
+  </footer>
+
+</div>
+
+<script>
+/* =========================
+   🔔 แก้วันที่เดินทางตรงนี้
+   ========================= */
+const travelDate = new Date("2025-12-28T00:00:00").getTime();
+
+/* =========================
+   💌 เนื้อหาแต่ละวัน
+   ========================= */
+const dailyContent = [
+  {
+    message: "Only 10 days left laew na. London is getting closer ✈️🐷. Excited mai? Ja kidteung n'Ploy mai?",
+    image: "day10.jpg",
+    song: "https://open.spotify.com/track/4EDMCLfCxagm4SjfvhuglG?si=d3abc0fa0fd944eb"
+  },
+  {
+    message: "9 days to go. Feeling a little excited and a little emotional too💙",
+    image: "day9.jpg",
+    song: "https://open.spotify.com/track/5TAJDK5jiYr4704qGFi8Dq?si=f5e0225576ab431d"
+  },
+  {
+    message: "8 days left with you. I really appreciate every small moment we get to share. They mean more to me than you might think🤍",
+    image: "day8.jpg",
+    song: "https://open.spotify.com/track/6q7OxsiaZqsyq31LMpUj0q?si=08191b7987bd4bd6"
+  },
+  {
+    message: "Another sunrise, another countdown 🌅 One week left laew khon geng.",
+    image: "day7.jpg",
+    song: "https://open.spotify.com/track/6PM9OBzgQbY7wAkPWBTl2V?si=214d7a19106046f8"
+  }
+  
+
+];
+
+/* =========================
+   📆 เลือก content ของวันนี้
+   ========================= */
+const today = new Date();
+const start = new Date(travelDate);
+const diffDays = Math.ceil((start - today) / (1000 * 60 * 60 * 24));
+const index = Math.max(0, dailyContent.length - diffDays);
+
+const todayContent = dailyContent[index] || dailyContent[0];
+
+document.getElementById("dailyMessage").innerText = todayContent.message;
+document.getElementById("dailyImage").src = todayContent.image;
+document.getElementById("dailySong").href = todayContent.song;
+
+/* =========================
+   ⏳ Countdown
+   ========================= */
+const countdown = setInterval(() => {
+  const now = new Date().getTime();
+  const distance = travelDate - now;
+
+  if (distance < 0) {
+    clearInterval(countdown);
+    document.querySelector(".countdown").innerHTML =
+      "<p>Welcome to London 🇬🇧💙 I’m so proud of you.</p>";
+    return;
+  }
+
+  document.getElementById("days").innerText =
+    Math.floor(distance / (1000 * 60 * 60 * 24));
+  document.getElementById("hours").innerText =
+    Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  document.getElementById("minutes").innerText =
+    Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  document.getElementById("seconds").innerText =
+    Math.floor((distance % (1000 * 60)) / 1000);
+}, 1000);
+</script>
+
+</body>
+</html>
